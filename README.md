@@ -20,3 +20,50 @@ Analistas de produto, equipes de atendimento/qualidade, pesquisadores ou estudan
 Regras fixas ou expressões regulares, regex, não resolvem o problema de forma confiável porque a classificação depende de interpretação semântica:
 - Um texto pode conter números, como datas, códigos ou numeração de itens e ainda assim ser estritamente qualitativo.
 - Um relato pode mencionar mensurações ou comparações de desempenho sem usar algarismos explícitos
+---
+
+## Funcionamento da solução
+
+1. O usuário envia o texto de uma PRU pela interface web construída com **Gradio**.
+2. A aplicação lê as configurações de acesso ao LLM a partir de variáveis de ambiente `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` e `LLM_TIMEOUT`.
+3. O código envia o texto combinado a um prompt de sistema para a API compatível com OpenAI do LLM configurado.
+4. A resposta padronizada é exibida diretamente na tela, sem reaproveitar o histórico de conversas anteriores para evitar contaminação entre análises independentes.
+
+---
+
+## Limites do projeto
+
+**Dentro do escopo:**
+- Aplicação em Python empacotada em Docker para execução no portal Devel.
+- Chamada programática a um único LLM.
+- Entrada e saída exclusivamente textuais.
+- Proteção de configurações sensíveis por variáveis de ambiente.
+
+**Fora do escopo:**
+- Banco de dados ou persistência de histórico.
+- Autenticação de usuários.
+- RAG, agentes autônomos ou múltiplos modelos.
+- Treinamento ou ajuste fino (*fine-tuning*) de modelos.
+
+---
+
+## Requisitos e versões
+
+- **Docker Desktop** com suporte a `--platform linux/amd64`
+- **Python:** `3.12` via imagem base `python:3.12-slim`
+- **Bibliotecas principais `requirements.txt`:**
+  - `gradio==6.32.0`
+  - `openai==3.50.0`
+
+---
+
+## Estrutura inicial do repositório
+
+```text
+.
+├── app.py              # Interface Gradio e chamada ao LLM
+├── Dockerfile          # Empacotamento da aplicação para o Devel
+├── requirements.txt    # Dependências Python fixadas
+├── .env.example        # Modelo de variáveis de ambiente (sem credenciais reais)
+├── .gitignore          # Exclusão de arquivos locais, segredos e imagens .tar
+└── README.md           # Documentação do projeto
