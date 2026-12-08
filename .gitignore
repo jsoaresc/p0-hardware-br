@@ -1,0 +1,5 @@
+.env
+*.tar
+__pycache__/
+*.pyc
+.venv/
